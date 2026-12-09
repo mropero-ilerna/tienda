@@ -23,7 +23,7 @@
                     <p class="stock out">Agotado</p>
                 @else
                     <p class="stock">Quedan {{ $producto->stock }} unidades</p>
-                    <form method="POST" action="{{ url('/carrito/anadir') }}">
+                    <form method="POST" action="{{ route('carrito.anadir') }}">
                         @csrf
                         <input type="hidden" name="producto_id" value="{{ $producto->id }}">
                         <div class="row">

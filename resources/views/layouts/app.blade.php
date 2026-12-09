@@ -11,7 +11,7 @@
     <a class="brand" href="{{ route('catalogo') }}">Obrador Navideño</a>
     <nav>
         <a href="{{ route('catalogo') }}">Catálogo</a>
-        <a href="{{ url('/carrito') }}">Carrito ({{ array_sum(session('carrito', [])) }})</a>
+        <a href="{{ route('carrito') }}">Carrito ({{ array_sum(session('carrito', [])) }})</a>
         @if (session('usuario'))
             <a href="{{ url('/cuenta') }}">Mi cuenta</a>
             @if (session('usuario.rol') === 'admin')
