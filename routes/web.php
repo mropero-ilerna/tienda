@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\PanelController;
+use App\Http\Controllers\Admin\ProductoController;
 use App\Http\Controllers\CarritoController;
 use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\CuentaController;
@@ -26,4 +27,5 @@ Route::get('/cuenta', [CuentaController::class, 'index'])
 
 Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
     Route::get('/', [PanelController::class, 'index'])->name('panel');
+    Route::resource('productos', ProductoController::class)->except(['show']);
 });

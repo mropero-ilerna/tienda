@@ -6,7 +6,7 @@
     <h1>Panel de administración</h1>
 
     <p>
-        <a class="button" href="{{ url('/admin/productos') }}">Gestionar productos</a>
+        <a class="button" href="{{ route('admin.productos.index') }}">Gestionar productos</a>
     </p>
 
     <table>
