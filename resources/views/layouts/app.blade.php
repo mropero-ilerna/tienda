@@ -13,16 +13,16 @@
         <a href="{{ route('catalogo') }}">Catálogo</a>
         <a href="{{ route('carrito') }}">Carrito ({{ array_sum(session('carrito', [])) }})</a>
         @if (session('usuario'))
-            <a href="{{ url('/cuenta') }}">Mi cuenta</a>
+            <a href="{{ route('cuenta') }}">Mi cuenta</a>
             @if (session('usuario.rol') === 'admin')
-                <a href="{{ url('/admin') }}">Admin</a>
+                <a href="{{ route('admin.panel') }}">Admin</a>
             @endif
-            <form class="inline" method="POST" action="{{ url('/logout') }}">
+            <form class="inline" method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="link-button">Salir</button>
             </form>
         @else
-            <a href="{{ url('/login') }}">Entrar</a>
+            <a href="{{ route('login') }}">Entrar</a>
         @endif
     </nav>
 </header>
