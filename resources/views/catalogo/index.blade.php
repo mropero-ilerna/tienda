@@ -5,10 +5,9 @@
 @section('contenido')
     <div class="toolbar">
         <span>Tema:</span>
-        {{-- En la fase 4 estos enlaces pasarán a usar la ruta con nombre "tema". --}}
-        <a href="{{ url('/tema/light') }}">Claro</a>
-        <a href="{{ url('/tema/dark') }}">Oscuro</a>
-        <a href="{{ url('/tema/reset') }}">Restablecer</a>
+        <a href="{{ route('tema', ['valor' => 'light']) }}">Claro</a>
+        <a href="{{ route('tema', ['valor' => 'dark']) }}">Oscuro</a>
+        <a href="{{ route('tema', ['valor' => 'reset']) }}">Restablecer</a>
         <a href="{{ route('agotados') }}">Ver agotados</a>
     </div>
 
