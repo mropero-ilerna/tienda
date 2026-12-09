@@ -11,12 +11,11 @@ use Illuminate\View\View;
 final class CatalogoController extends Controller
 {
     /**
-     * @param ProductoRepositorio $productos Repositorio de productos.
+     * @param  ProductoRepositorio  $productos  Repositorio de productos.
      */
     public function __construct(
         private readonly ProductoRepositorio $productos,
-    ) {
-    }
+    ) {}
 
     /**
      * Muestra todos los productos disponibles en el catálogo.

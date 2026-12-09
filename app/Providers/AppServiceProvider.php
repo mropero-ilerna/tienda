@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
+/**
+ * Proveedor principal de servicios de la aplicación.
+ */
 class AppServiceProvider extends ServiceProvider
 {
     /**
