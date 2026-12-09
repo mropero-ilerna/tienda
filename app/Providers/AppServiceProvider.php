@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Repositories\ArrayUsuarioRepositorio;
+use App\Repositories\JsonProductoRepositorio;
+use App\Repositories\ProductoRepositorio;
+use App\Repositories\UsuarioRepositorio;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -11,15 +15,21 @@ use Illuminate\Validation\Rules\Password;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Registra los enlaces entre las interfaces de repositorio y sus
+     * implementaciones concretas.
+     *
+     * @return void
      */
     public function register(): void
     {
-        //
+        $this->app->bind(ProductoRepositorio::class, JsonProductoRepositorio::class);
+        $this->app->bind(UsuarioRepositorio::class, ArrayUsuarioRepositorio::class);
     }
 
     /**
-     * Bootstrap any application services.
+     * Arranca los servicios de la aplicación.
+     *
+     * @return void
      */
     public function boot(): void
     {
@@ -27,7 +37,9 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Configure default behaviors for production-ready applications.
+     * Configura los comportamientos por defecto de Laravel.
+     *
+     * @return void
      */
     protected function configureDefaults(): void
     {
