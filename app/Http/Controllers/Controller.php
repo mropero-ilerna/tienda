@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-abstract class Controller
-{
-    //
-}
+/**
+ * Controlador base del que heredan los controladores de la aplicación.
+ */
+abstract class Controller {}

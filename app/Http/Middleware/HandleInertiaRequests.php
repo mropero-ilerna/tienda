@@ -5,6 +5,12 @@ namespace App\Http\Middleware;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
+/**
+ * Middleware del kit Inertia conservado del esqueleto de Laravel.
+ *
+ * La aplicación renderiza las vistas con Blade, pero se mantiene este
+ * middleware para no alterar los archivos base del proyecto instalado.
+ */
 class HandleInertiaRequests extends Middleware
 {
     /**
