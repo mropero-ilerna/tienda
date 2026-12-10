@@ -15,33 +15,33 @@ El proyecto **no utiliza base de datos ni JavaScript/Node**: los productos se al
 
 1. Instala las dependencias de PHP:
 
-   ```bash
-   composer install
-   ```
+    ```bash
+    composer install
+    ```
 
 2. Crea el archivo de entorno a partir del ejemplo:
 
-   ```bash
-   copy .env.example .env
-   ```
+    ```bash
+    copy .env.example .env
+    ```
 
-   En Linux o macOS:
+    En Linux o macOS:
 
-   ```bash
-   cp .env.example .env
-   ```
+    ```bash
+    cp .env.example .env
+    ```
 
 3. Genera la clave de la aplicación:
 
-   ```bash
-   php artisan key:generate
-   ```
+    ```bash
+    php artisan key:generate
+    ```
 
 4. Arranca el servidor de desarrollo:
 
-   ```bash
-   php artisan serve
-   ```
+    ```bash
+    php artisan serve
+    ```
 
 5. Abre `http://127.0.0.1:8000` en el navegador.
 
@@ -58,10 +58,10 @@ Los directorios `storage/` y `bootstrap/cache/` deben tener permisos de escritur
 
 ## Usuarios de prueba
 
-| Rol | Nombre | Correo | Contraseña |
-| --- | --- | --- | --- |
-| Administrador | Admin Obrador | `admin@obrador.test` | `Admin123!` |
-| Cliente | Lucía Cliente | `cliente@obrador.test` | `Cliente123!` |
+| Rol           | Nombre        | Correo                 | Contraseña    |
+| ------------- | ------------- | ---------------------- | ------------- |
+| Administrador | Admin Obrador | `admin@obrador.test`   | `Admin123!`   |
+| Cliente       | Lucía Cliente | `cliente@obrador.test` | `Cliente123!` |
 
 Las contraseñas se guardan como hashes bcrypt y se verifican con `Hash::check` en `ArrayUsuarioRepositorio`. Son credenciales de demostración para el entorno de desarrollo.
 
@@ -161,19 +161,19 @@ php artisan route:list
 
 ## Rutas principales
 
-| Método | URI | Nombre | Acceso |
-| --- | --- | --- | --- |
-| GET | `/` | `catalogo` | Público |
-| GET | `/agotados` | `agotados` | Público |
-| GET | `/tema/{valor}` | `tema` | Público |
-| GET | `/carrito` | `carrito` | Público |
-| POST | `/carrito/anadir` | `carrito.anadir` | Público |
-| POST | `/carrito/vaciar` | `carrito.vaciar` | Público |
-| GET/POST | `/login` | `login`, `login.entrar` | Público |
-| POST | `/logout` | `logout` | Autenticado |
-| GET | `/cuenta` | `cuenta` | `admin`, `customer` |
-| GET | `/admin` | `admin.panel` | `admin` |
-| Recurso | `/admin/productos` | `admin.productos.*` | `admin` |
+| Método   | URI                | Nombre                  | Acceso              |
+| -------- | ------------------ | ----------------------- | ------------------- |
+| GET      | `/`                | `catalogo`              | Público             |
+| GET      | `/agotados`        | `agotados`              | Público             |
+| GET      | `/tema/{valor}`    | `tema`                  | Público             |
+| GET      | `/carrito`         | `carrito`               | Público             |
+| POST     | `/carrito/anadir`  | `carrito.anadir`        | Público             |
+| POST     | `/carrito/vaciar`  | `carrito.vaciar`        | Público             |
+| GET/POST | `/login`           | `login`, `login.entrar` | Público             |
+| POST     | `/logout`          | `logout`                | Autenticado         |
+| GET      | `/cuenta`          | `cuenta`                | `admin`, `customer` |
+| GET      | `/admin`           | `admin.panel`           | `admin`             |
+| Recurso  | `/admin/productos` | `admin.productos.*`     | `admin`             |
 
 ## Autoría
 
